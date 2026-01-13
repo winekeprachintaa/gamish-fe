@@ -1,0 +1,1539 @@
+﻿@{
+    ViewData["Title"] = "Create Form";
+}
+
+<div class="page">
+    <div class="card form-builder-card">
+
+        <!-- ========================= HEADER ========================== -->
+        <div class="form-builder-header">
+            <input id="txtFormTitle" class="form-title-input" value="Untitle Form" />
+
+            <div class="form-header-actions">
+                <!-- settings icon -->
+                <button class="circle-btn" id="btnSettings" title="Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="256" height="256" viewBox="0 0 256 256" xml:space="preserve">
+                    <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
+                    <path d="M 52.1 90 H 37.9 c -2.867 0 -5.2 -2.333 -5.2 -5.2 v -2.114 c 0 -0.329 -0.191 -0.634 -0.454 -0.725 c -1.482 -0.511 -2.955 -1.122 -4.375 -1.816 c -0.246 -0.118 -0.576 -0.046 -0.802 0.18 l -1.516 1.516 c -0.981 0.982 -2.288 1.523 -3.677 1.523 c -1.389 0 -2.695 -0.541 -3.677 -1.524 L 8.16 71.799 c -2.027 -2.027 -2.027 -5.326 0 -7.354 l 1.516 -1.516 c 0.223 -0.223 0.299 -0.56 0.181 -0.8 c -0.695 -1.423 -1.307 -2.895 -1.818 -4.377 C 7.947 57.49 7.643 57.3 7.314 57.3 H 5.2 c -2.867 0 -5.2 -2.333 -5.2 -5.2 V 37.9 c 0 -2.867 2.333 -5.2 5.2 -5.2 h 2.115 c 0.329 0 0.633 -0.19 0.724 -0.454 c 0.513 -1.483 1.124 -2.956 1.817 -4.374 c 0.12 -0.246 0.046 -0.576 -0.181 -0.802 L 8.16 25.555 c -2.027 -2.028 -2.027 -5.327 0 -7.354 L 18.201 8.159 c 0.982 -0.982 2.288 -1.522 3.677 -1.522 c 1.389 0 2.695 0.541 3.677 1.522 l 1.516 1.517 c 0.224 0.223 0.559 0.3 0.801 0.18 c 1.418 -0.693 2.891 -1.305 4.375 -1.818 C 32.51 7.947 32.7 7.643 32.7 7.314 V 5.2 c 0 -2.867 2.333 -5.2 5.2 -5.2 h 14.2 c 2.867 0 5.2 2.333 5.2 5.2 v 2.115 c 0 0.329 0.19 0.633 0.453 0.724 c 1.482 0.512 2.954 1.124 4.375 1.818 c 0.247 0.118 0.575 0.045 0.802 -0.181 l 1.516 -1.516 c 2.027 -2.027 5.326 -2.027 7.354 0 L 81.84 18.2 c 2.027 2.028 2.027 5.327 0 7.354 l -1.516 1.516 c -0.227 0.227 -0.301 0.556 -0.181 0.802 c 0.695 1.42 1.307 2.893 1.818 4.376 c 0.09 0.262 0.395 0.452 0.724 0.452 H 84.8 c 2.867 0 5.2 2.333 5.2 5.2 V 52.1 c 0 2.867 -2.333 5.2 -5.2 5.2 h -2.114 c -0.329 0 -0.634 0.19 -0.725 0.454 c -0.51 1.478 -1.121 2.95 -1.815 4.373 c -0.119 0.244 -0.044 0.58 0.179 0.803 l 1.516 1.516 c 2.027 2.027 2.027 5.326 0 7.354 L 71.799 81.84 c -0.982 0.982 -2.288 1.523 -3.677 1.523 c -1.39 0 -2.696 -0.542 -3.678 -1.525 l -1.514 -1.513 c -0.228 -0.226 -0.557 -0.302 -0.803 -0.182 c -1.42 0.695 -2.893 1.307 -4.376 1.818 c -0.262 0.09 -0.452 0.395 -0.452 0.724 V 84.8 C 57.3 87.667 54.967 90 52.1 90 z M 39.7 83 h 10.6 v -0.314 c 0 -3.322 2.076 -6.272 5.167 -7.34 c 1.216 -0.42 2.422 -0.921 3.588 -1.491 c 2.936 -1.434 6.481 -0.822 8.824 1.521 l 0.243 0.242 l 7.495 -7.495 l -0.242 -0.243 c -2.345 -2.344 -2.955 -5.891 -1.519 -8.825 c 0.569 -1.166 1.07 -2.373 1.488 -3.585 c 1.068 -3.093 4.019 -5.169 7.341 -5.169 H 83 V 39.7 h -0.314 c -3.322 0 -6.272 -2.076 -7.34 -5.167 c -0.42 -1.216 -0.921 -2.422 -1.491 -3.588 c -1.434 -2.936 -0.823 -6.482 1.521 -8.825 l 0.242 -0.243 l -7.495 -7.495 l -0.243 0.243 c -2.344 2.344 -5.89 2.953 -8.824 1.52 c -1.166 -0.57 -2.373 -1.071 -3.587 -1.491 c -3.091 -1.067 -5.168 -4.017 -5.168 -7.34 V 7 H 39.7 v 0.314 c 0 3.323 -2.077 6.272 -5.168 7.34 c -1.217 0.42 -2.424 0.922 -3.587 1.491 c -2.936 1.434 -6.481 0.823 -8.825 -1.52 l -0.243 -0.243 l -7.495 7.495 l 0.243 0.243 c 2.343 2.344 2.954 5.89 1.52 8.825 c -0.568 1.163 -1.07 2.37 -1.49 3.587 c -1.068 3.092 -4.018 5.168 -7.34 5.168 H 7 v 10.6 h 0.314 c 3.323 0 6.272 2.077 7.34 5.168 c 0.419 1.214 0.921 2.421 1.491 3.588 c 1.435 2.933 0.824 6.479 -1.52 8.823 l -0.243 0.243 l 7.496 7.495 l 0.242 -0.242 c 2.344 -2.346 5.891 -2.954 8.826 -1.52 c 1.164 0.568 2.37 1.07 3.585 1.489 c 3.092 1.068 5.168 4.019 5.168 7.341 V 83 z M 45.028 70.402 c -6.738 0 -13.204 -2.652 -17.991 -7.439 c -5.265 -5.265 -7.947 -12.561 -7.359 -20.016 c 0.97 -12.296 10.974 -22.3 23.27 -23.27 c 7.457 -0.588 14.751 2.095 20.016 7.359 c 5.265 5.266 7.947 12.561 7.36 20.017 c -0.971 12.297 -10.975 22.3 -23.271 23.27 l 0 0 C 46.376 70.376 45.701 70.402 45.028 70.402 z M 44.969 26.598 c -0.489 0 -0.979 0.02 -1.471 0.058 c -8.899 0.702 -16.14 7.943 -16.842 16.843 c -0.427 5.41 1.516 10.7 5.331 14.515 s 9.1 5.761 14.516 5.331 l 0 0 c 8.899 -0.701 16.141 -7.941 16.843 -16.842 c 0.427 -5.41 -1.517 -10.701 -5.331 -14.516 C 54.546 28.519 49.857 26.598 44.969 26.598 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </button>
+
+                <!-- link icon -->
+                <button class="circle-btn" id="btnShare" title="Get Link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 13a5 5 0 0 1 0-7l1.5-1.5a5 5 0 0 1 7 7L17 13"></path>
+                        <path d="M14 11a5 5 0 0 1 0 7L12.5 19.5a5 5 0 0 1-7-7L7 11"></path>
+                    </svg>
+                </button>
+
+                <!-- preview icon -->
+                <button class="circle-btn" id="btnPreview" title="Preview">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+
+                <!-- tabs -->
+                <div class="tab-group">
+                    <button class="tab-btn active" id="tabQuestion" type="button">Question</button>
+                    <button class="tab-btn" id="tabResponses" type="button">Responses</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================= TOOLBAR ========================== -->
+        <div class="form-toolbar" id="builderToolbar">
+            <button class="pill-btn" id="btnAddQuestion" type="button">+ Add Question</button>
+            <button class="pill-btn" id="btnAddSection" type="button">+ Add Section</button>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settingsArea" class="settings-area" style="display:none;">
+            <h3 class="settings-title">Settings</h3>
+            <div class="settings-card">
+
+                <!-- Accept responses -->
+                <div class="settings-row">
+                    <label class="settings-check">
+                        <input type="checkbox" id="chkAcceptResponses" checked />
+                        <span class="checkmark"></span>
+                        <span class="settings-label">Accept responses</span>
+                    </label>
+                </div>
+
+                <!-- Start date -->
+                <div class="settings-row">
+                    <label class="settings-check">
+                        <input type="checkbox" id="chkStartDate" checked />
+                        <span class="checkmark"></span>
+                        <span class="settings-label">Start date</span>
+                    </label>
+
+                    <div class="settings-inputs">
+                        <div class="input-icon">
+                            <input type="date" id="startDate" value="2025-01-01" />
+                        </div>
+
+                        <div class="input-icon">
+                            <input type="time" id="startTime" value="12:00" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- End date -->
+                <div class="settings-row">
+                    <label class="settings-check">
+                        <input type="checkbox" id="chkEndDate" checked />
+                        <span class="checkmark"></span>
+                        <span class="settings-label">End date</span>
+                    </label>
+
+                    <div class="settings-inputs">
+                        <div class="input-icon">
+                            <input type="date" id="endDate" value="2025-01-02" />
+                        </div>
+
+                        <div class="input-icon">
+                            <input type="time" id="endTime" value="12:00" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Share area -->
+        <div id="shareArea" class="share-area" style="display:none;">
+            <div class="share-title">Share</div>
+            <div class="share-card">
+
+                <!-- link input -->
+                <div class="share-link-row">
+                    <button type="button" id="btnCopyShareLink" class="copy-icon-btn" title="Copy link">
+                            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <path d="M14 2v6h6"></path>
+                                <path d="M8 13h8"></path>
+                                <path d="M8 17h8"></path>
+                                <path d="M8 9h2"></path>
+                            </svg>
+                            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                    </button>
+                        <input id="txtShareLink" class="share-link-input" placeholder="Get link" disabled />
+                </div>
+                    <!-- permissions -->
+                    <div class="share-permission-grid">
+
+                        <!-- External -->
+                        <div class="share-permission-item">
+                            <label class="share-check">
+                                <input id="chkExternal" type="checkbox" checked />
+                                <span class="share-check-box"></span>
+                                <span class="share-check-text">External</span>
+                            </label>
+
+                            <button type="button" class="share-person-btn" id="btnExternalPersons" style="display:none;">
+                                <span class="share-person-plus">+</span>
+                                <span id="txtExternalCount">3 Persons</span>
+                            </button>
+                        </div>
+
+                        <!-- Internal -->
+                        <div class="share-permission-item">
+                            <label class="share-check">
+                                <input id="chkInternal" type="checkbox" checked />
+                                <span class="share-check-box"></span>
+                                <span class="share-check-text">Internal</span>
+                            </label>
+
+                            <button type="button" class="share-person-btn" id="btnInternalPersons" style="display:none;">
+                                <span class="share-person-plus">+</span>
+                                <span id="txtInternalCount">1 Persons</span>
+                            </button>
+                        </div>
+
+                    </div>
+            </div>
+        </div>
+
+        <!-- ===================== INTERNAL PERSONS PANEL ===================== -->
+        <div id="internalPersonsPanel" class="persons-panel" style="display:none;">
+            <div class="persons-panel-inner">
+                <div class="persons-panel-header">
+                    <div class="persons-panel-title">Internal</div>
+                    <div class="persons-panel-actions">
+
+                        <!-- tombol ADD (+) -->
+                        <button id="btnAddInternalEmail" type="button" class="persons-panel-action-btn" title="Add Email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14"></path>
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </button>
+
+                        <!-- tombol SAVE (✓) -->
+                        <button id="btnSaveInternalPersons" type="button" class="persons-panel-action-btn" title="Save">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="persons-panel-search">
+                    <span class="search-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M21 21l-4.3-4.3"></path>
+                        </svg>
+                    </span>
+                    <input id="txtInternalSearch" type="text" placeholder="Type email" />
+                </div>
+
+                <div id="internalPersonsList" class="persons-panel-list"></div>
+            </div>
+        </div>
+        <!-- ===================== END INTERNAL PERSONS PANEL ===================== -->
+
+        <!-- ===================== EXTERNAL PERSONS PANEL ===================== -->
+        <div id="externalPersonsPanel" class="persons-panel" style="display:none;">
+            <div class="persons-panel-inner">
+                <div class="persons-panel-header">
+                    <div class="persons-panel-title">External</div>
+                    <div class="persons-panel-actions">
+
+                        <!-- tombol ADD (+) -->
+                        <button id="btnAddExternalEmail" type="button" class="persons-panel-action-btn" title="Add Email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14"></path>
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </button>
+
+                        <!-- tombol SAVE (✓) -->
+                        <button id="btnSaveExternalPersons" type="button" class="persons-panel-action-btn" title="Save">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="persons-panel-search">
+                    <span class="search-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M21 21l-4.3-4.3"></path>
+                        </svg>
+                    </span>
+                    <input id="txtExternalSearch" type="text" placeholder="Type email" />
+                </div>
+
+                <div id="externalPersonsList" class="persons-panel-list"></div>
+            </div>
+        </div>
+        <!-- ===================== END EXTERNAL PERSONS PANEL ===================== -->
+
+        <!-- ===================== ADD EMAIL PANEL (GLOBAL) ===================== -->
+        <div id="addEmailPanel" class="persons-panel" style="display:none;">
+            <div class="persons-panel-inner">
+                <div class="persons-panel-header">
+                    <div class="persons-panel-title" id="addEmailTitle">Add Email</div>
+
+                    <!-- tombol CLOSE (X) -->
+                    <button id="btnCloseAddEmail" type="button" class="persons-panel-close" title="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18"></path>
+                            <path d="M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="add-email-body">
+                    <div class="add-email-field">
+                        <label>Name</label>
+                        <input type="text" id="txtNewName" placeholder="Type name" />
+                    </div>
+                    <div class="add-email-field">
+                        <label>Email</label>
+                        <input type="email" id="txtNewEmail" placeholder="Type email" />
+                    </div>
+
+                    <!-- tombol ADD -->
+                    <button id="btnAddEmailConfirm" type="button" class="add-email-btn">
+                        ADD
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- ===================== END ADD EMAIL PANEL ===================== -->
+
+        <!-- Preview area -->
+        <div id="previewArea" class="preview-area" style="display:none;">
+            <form id="previewForm">
+                <div class="preview-card">
+                    <div class="preview-title" id="previewFormTitle">Untitle Form</div>
+                </div>
+                <div id="previewContainer" class="preview-container"></div>
+
+                <!-- Submit Button -->
+                <div class="preview-submit-row">
+                    <button type="submit" class="preview-submit-btn">Submit</button>
+                </div>
+            </form>
+
+            <!-- Back Button -->
+            <button class="preview-back-btn" id="btnBackFromPreview" type="button" title="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- ========================= QUESTION TYPE PICKER ========================== -->
+        <div id="questionTypePicker" class="question-type-picker" style="display:none;">
+            <div class="qtype-item" data-type="choice">
+                <span class="qtype-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="12" r="3"></circle>
+                        <path d="M14 8h7M14 12h7M14 16h7"></path>
+                    </svg>
+                </span>
+                <span class="qtype-text">Choice</span>
+            </div>
+
+            <div class="qtype-item" data-type="text">
+                <span class="qtype-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19h16"></path>
+                        <path d="M4 5h16"></path>
+                        <path d="M7 9h10"></path>
+                        <path d="M7 13h10"></path>
+                    </svg>
+                </span>
+                <span class="qtype-text">Text</span>
+            </div>
+
+            <div class="qtype-item" data-type="date">
+                <span class="qtype-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                        <path d="M16 2v4M8 2v4M3 10h18"></path>
+                    </svg>
+                </span>
+                <span class="qtype-text">Date</span>
+            </div>
+
+            <div class="qtype-item" data-type="rating">
+                <span class="qtype-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 17.3l-6.2 3.3 1.2-7-5-4.9 7.1-1 2.9-6.4 2.9 6.4 7.1 1-5 4.9 1.2 7z"></path>
+                    </svg>
+                </span>
+                <span class="qtype-text">Rating</span>
+            </div>
+        </div>
+
+        <!-- ========================= BODY ========================== -->
+        <div class="form-builder-body">
+
+            <!-- Questions area -->
+            <div id="questionArea" class="question-area">
+            </div>
+
+            <!-- Responses area -->
+            <div id="responsesArea" class="responses-area" style="display:none;">
+
+                <!-- Response Summary -->
+                <div id="responseSummaryView" class="response-view">
+                    <div class="response-stats">
+                        <div class="response-stat-card clickable" id="btnOpenRespondentList">
+                            <div class="stat-title">Responses</div>
+                            <div class="stat-value" id="txtTotalResponses">1</div>
+                        </div>
+
+                        <div class="response-stat-card">
+                            <div class="stat-title">Days</div>
+                            <div class="stat-value" id="txtDays">1</div>
+                        </div>
+                    </div>
+
+                    <div class="response-table-shell">
+                        <table class="response-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="responseSummaryTable">
+                                <tr>
+                                    <td>Lala</td>
+                                    <td>Lala@pertamina.com</td>
+                                    <td>01/01/2025 01:00:00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Respondent List -->
+                <div id="respondentListView" class="response-view" style="display:none;">
+                    <div class="respondent-header">
+                        <h3 class="respondent-title">Responses</h3>
+
+                        <!-- search icon -->
+                        <button class="search-btn" type="button" id="btnSearchRespondent" title="Search Respondent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M21 21l-4.3-4.3"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Search input -->
+                    <div id="respondentSearchWrap" class="respondent-search" style="display:none;">
+                        <input id="txtSearchRespondent" class="respondent-search-input" placeholder="Search name or email..." />
+                    </div>
+
+                    <div class="response-table-shell">
+                        <table class="response-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="respondentTable">
+                                <tr>
+                                    <td>Lala</td>
+                                    <td>Lala@pertamina.com</td>
+                                    <td>01/01/2025 01:00:00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Back Button -->
+                    <button class="respondent-back-btn" id="btnBackToSummary" type="button" title="Back">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================= SECTION TEMPLATE (Dynamic subsection container) ========================== -->
+<template id="sectionTemplate">
+    <div class="section-card" data-section-id="__SECTION_ID__">
+        <div class="section-topbar">
+            <input class="section-title" value="Untitle Section" />
+
+            <div class="section-topbar-actions">
+                <button type="button" class="qicon-btn btnDeleteSection" title="Delete Section">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18"></path>
+                        <path d="M8 6V4h8v2"></path>
+                        <path d="M19 6l-1 16H6L5 6"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="qicon-btn btnSectionDown" title="Move Down">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14"></path>
+                        <path d="M19 12l-7 7-7-7"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="qicon-btn btnSectionUp" title="Move Up">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 19V5"></path>
+                        <path d="M5 12l7-7 7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="section-questions">
+            <!-- Questions in this section -->
+        </div>
+    </div>
+</template>
+
+@section Scripts {
+    <script>
+        (function () {
+
+            // ============================== STATE ==============================
+            let qIndex = 0;
+            let sectionCounter = 0;
+            let activeSectionId = null;
+            let addEmailTarget = "internal";
+
+            // ============================== SVG ICONS ==============================
+            const ICON_TRASH = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18"></path>
+                        <path d="M8 6V4h8v2"></path>
+                        <path d="M19 6l-1 16H6L5 6"></path>
+                    </svg>`;
+
+            const ICON_DOWN = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14"></path>
+                        <path d="M19 12l-7 7-7-7"></path>
+                    </svg>`;
+
+            const ICON_UP = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 19V5"></path>
+                        <path d="M5 12l7-7 7 7"></path>
+                    </svg>`;
+
+            // ============================== HELPERS ==============================
+            function renumberQuestions() {
+                $("#questionArea .question-card").each(function (i) {
+                    $(this).attr("data-q", i + 1);
+                    $(this).find(".question-no").text((i + 1) + ".");
+                });
+                qIndex = $("#questionArea .question-card").length;
+            }
+
+            function moveElement($el, direction, selector) {
+                if (direction === "up") {
+                    const $prev = $el.prev(selector);
+                    if ($prev.length) $el.insertBefore($prev);
+                } else {
+                    const $next = $el.next(selector);
+                    if ($next.length) $el.insertAfter($next);
+                }
+            }
+
+            function createTopbar() {
+                return `
+                        <div class="question-topbar">
+                            <button type="button" class="qicon-btn btnDeleteQ" title="Delete">${ICON_TRASH}</button>
+                            <button type="button" class="qicon-btn btnMoveDown" title="Move Down">${ICON_DOWN}</button>
+                            <button type="button" class="qicon-btn btnMoveUp" title="Move Up">${ICON_UP}</button>
+                        </div>`;
+            }
+
+            function applySwitchState($switchLabel) {
+                const $checkbox = $switchLabel.find("input[type='checkbox']");
+                const on = $checkbox.is(":checked");
+                $switchLabel.toggleClass("switch-on", on);
+            }
+
+            function openAddEmailPanel(target) {
+                addEmailTarget = target; // internal / external
+                $("#addEmailTitle").text(target === "internal" ? "Add Internal Email" : "Add External Email");
+
+                $("#txtNewName").val("");
+                $("#txtNewEmail").val("");
+
+                $("#addEmailPanel").fadeIn(120);
+                $("#txtNewName").focus();
+            }
+
+            function closeAddEmailPanel() {
+                $("#addEmailPanel").fadeOut(120);
+            }
+
+            // ============================== SECTION FUNCTIONS ==============================
+            function setActiveSection(sectionId) {
+                activeSectionId = sectionId;
+                $(".section-card").removeClass("active-section");
+                $(`.section-card[data-section-id="${sectionId}"]`).addClass("active-section");
+            }
+
+            function addSection() {
+                sectionCounter++;
+
+                const tpl = document.getElementById("sectionTemplate");
+                const clone = tpl.content.cloneNode(true);
+
+                const sectionId = "section-" + sectionCounter;
+                const $section = $(clone).find(".section-card");
+
+                $section.attr("data-section-id", sectionId);
+
+                // click -> active
+                $section.on("click", function () {
+                    setActiveSection(sectionId);
+                });
+
+                $("#questionArea").append($section);
+
+                // set active
+                setActiveSection(sectionId);
+
+                // auto default 1 question
+                addQuestionToSection(sectionId, "choice");
+            }
+
+            function deleteSection(sectionId) {
+                $(`.section-card[data-section-id="${sectionId}"]`).remove();
+
+                const $first = $(".section-card").first();
+                if ($first.length) {
+                    setActiveSection($first.data("section-id"));
+                } else {
+                    activeSectionId = null;
+                }
+
+                renumberQuestions();
+            }
+
+            function moveSection(sectionId, direction) {
+                const $section = $(`.section-card[data-section-id="${sectionId}"]`);
+                if (!$section.length) return;
+
+                moveElement($section, direction, ".section-card");
+            }
+
+            function setViewMode(mode) {
+                // mode: "question" | "responses" | "settings"
+                const isQuestion = mode === "question";
+                const isResponses = mode === "responses";
+                const isSettings = mode === "settings";
+
+                // Toolbar Add Question / Add Section
+                $(".form-toolbar").toggle(isQuestion);
+
+                // Areas
+                $("#questionArea").toggle(isQuestion);
+                $("#responsesArea").toggle(isResponses);
+                $("#settingsArea").toggle(isSettings); 
+
+                // Tab active state
+                $("#tabQuestion").toggleClass("active", isQuestion);
+                $("#tabResponses").toggleClass("active", isResponses);
+
+                // Jika pindah tab, settings harus close
+                if (!isSettings) {
+                    $("#settingsArea").hide();
+                }
+            }
+
+            // ============================== QUESTION RENDERERS ==============================
+            function renderChoice(qNo) {
+                return `
+                        <div class="question-card" data-type="choice">
+                            <div class="question-grid">
+                                <div class="question-no">${qNo}.</div>
+                                <div class="question-inner">
+                                    ${createTopbar()}
+
+                                    <input class="question-title" value="Question" />
+
+                                    <div class="choice-list">
+                                        ${renderChoiceRow("Option 1")}
+                                        ${renderChoiceRow("Option 2")}
+                                    </div>
+
+                                    <button class="add-option-btn btnAddOption" type="button">+ Add Option</button>
+
+                                    <div class="toggle-row">
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleMultiple" />
+                                            <span class="slider"></span>
+                                            <span class="switch-text">Multiple answers</span>
+                                        </label>
+
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleRequired" />
+                                            <span class="slider"></span>
+                                            <span class="switch-text">Required</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+            }
+
+            function renderChoiceRow(value) {
+                return `
+                        <div class="choice-row">
+                            <span class="choice-dot"></span>
+                            <input class="choice-input" value="${value}" />
+
+                            <button type="button" class="choice-mini-btn btnRemoveOption" title="Remove option">
+                                ${ICON_TRASH}
+                            </button>
+
+                            <button type="button" class="choice-mini-btn btnOptDown" title="Move option down">
+                                ${ICON_DOWN}
+                            </button>
+
+                            <button type="button" class="choice-mini-btn btnOptUp" title="Move option up">
+                                ${ICON_UP}
+                            </button>
+                        </div>`;
+            }
+
+            function renderText(qNo) {
+                return `
+                        <div class="question-card" data-type="text">
+                            <div class="question-grid">
+                                <div class="question-no">${qNo}.</div>
+                                <div class="question-inner">
+                                    ${createTopbar()}
+
+                                    <input class="question-title" value="Question" />
+                                    <input class="answer-box" value="Enter your answer" disabled />
+
+                                    <div class="toggle-row">
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleLongAnswer" />
+                                            <span class="slider"></span>
+                                            <span class="switch-text">Long answer</span>
+                                        </label>
+
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleRequired" />
+                                            <span class="slider"></span>
+                                            <span class="switch-text">Required</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+            }
+
+            function renderDate(qNo) {
+                return `
+                        <div class="question-card" data-type="date">
+                            <div class="question-grid">
+                                <div class="question-no">${qNo}.</div>
+                                <div class="question-inner">
+                                    ${createTopbar()}
+
+                                    <input class="question-title" value="Question" />
+                                    <input class="answer-box" value="Please input date (dd/mm/yyyy)" disabled />
+
+                                    <div class="toggle-row">
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleRequired" />
+                                            <span class="slider"></span>
+                                            <span class="switch-text">Required</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+            }
+
+            function renderRating(qNo) {
+                return `
+                        <div class="question-card" data-type="rating">
+                            <div class="question-grid">
+                                <div class="question-no">${qNo}.</div>
+                                <div class="question-inner">
+                                    ${createTopbar()}
+
+                                    <input class="question-title" value="Question" />
+
+                                    <div class="rating-stars">
+                                        <span class="star">★</span>
+                                        <span class="star">★</span>
+                                        <span class="star">★</span>
+                                        <span class="star">★</span>
+                                        <span class="star">★</span>
+                                    </div>
+
+                                    <div class="toggle-row">
+                                        <label class="switch">
+                                            <input type="checkbox" class="toggleRequired" />
+                                            <span class="slider"></span>
+                                            <span class="switch-text">Required</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+            }
+
+            //PREVIEW
+            function buildPreview() {
+                const title = $("#txtFormTitle").val() || "Untitle Form";
+                $("#previewFormTitle").text(title);
+
+                const $preview = $("#previewContainer");
+                $preview.empty();
+
+                $("#questionArea").children().each(function () {
+                    const $el = $(this);
+
+                    // SECTION
+                    if ($el.hasClass("section-card")) {
+                        const sectionTitle =
+                            $el.find(".section-title").first().val() ||
+                            $el.find(".section-title").first().text() ||
+                            "Untitle Section";
+
+                        const $sec = $(`
+                <div class="preview-section">
+                    <div class="preview-section-title">${escapeHtml(sectionTitle)}</div>
+                    <div class="preview-container sec-inner"></div>
+                </div>
+            `);
+
+                        $el.find(".question-card").each(function () {
+                            $sec.find(".sec-inner").append(renderPreviewQuestion($(this), "sec"));
+                        });
+
+                        $preview.append($sec);
+                        return;
+                    }
+
+                    // QUESTION
+                    if ($el.hasClass("question-card")) {
+                        $preview.append(renderPreviewQuestion($el, "q"));
+                    }
+                });
+            }
+
+            function renderPreviewQuestion($qCard, namePrefix) {
+                const type = $qCard.attr("data-type") || "text";
+                const qTitle = $qCard.find(".question-title").val() || "Question";
+                const isRequired = $qCard.find(".toggleRequired").is(":checked");
+                const requiredMark = isRequired ? " <span style='color:red'>*</span>" : "";
+                const qName = `${namePrefix}_${Math.random().toString(36).substring(2, 9)}`;
+
+                // CHOICE
+                if (type === "choice") {
+                    const allowMultiple = $qCard.find(".toggleMultiple").is(":checked");
+                    const inputType = allowMultiple ? "checkbox" : "radio";
+
+                    let rows = "";
+                    $qCard.find(".choice-input").each(function (idx) {
+                        const val = $(this).val() || `Option ${idx + 1}`;
+                        rows += `
+                <label class="preview-choice-row">
+                    <input type="${inputType}" name="${qName}" value="${escapeHtml(val)}" ${isRequired ? "required" : ""} />
+                    <span>${escapeHtml(val)}</span>
+                </label>
+            `;
+                    });
+
+                    return `
+            <div class="preview-qcard">
+                <div class="preview-qtitle">${escapeHtml(qTitle)}${requiredMark}</div>
+                <div class="preview-choice">${rows}</div>
+            </div>
+        `;
+                }
+
+                // DATE
+                if (type === "date") {
+                    return `
+            <div class="preview-qcard">
+                <div class="preview-qtitle">${escapeHtml(qTitle)}${requiredMark}</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <input class="preview-answer" type="date" name="${qName}_date" ${isRequired ? "required" : ""} />
+                </div>
+            </div>
+        `;
+                }
+
+                // RATING
+                if (type === "rating") {
+                    let stars = "";
+                    for (let i = 1; i <= 5; i++) {
+                        stars += `
+                <label class="preview-star">
+                    <input type="radio" name="${qName}_rating" value="${i}" ${isRequired ? "required" : ""}/>
+                    <span>★</span>
+                </label>
+            `;
+                    }
+
+                    return `
+            <div class="preview-qcard">
+                <div class="preview-qtitle">${escapeHtml(qTitle)}${requiredMark}</div>
+                <div class="preview-stars interactive">
+                    ${stars}
+                </div>
+            </div>
+        `;
+                }
+
+                // TEXT
+                const isLong = $qCard.find(".toggleLongAnswer").is(":checked");
+                if (isLong) {
+                    return `
+            <div class="preview-qcard">
+                <div class="preview-qtitle">${escapeHtml(qTitle)}${requiredMark}</div>
+                <textarea class="preview-answer long" name="${qName}_text" placeholder="Enter your answer" ${isRequired ? "required" : ""}></textarea>
+            </div>
+        `;
+                }
+
+                return `
+        <div class="preview-qcard">
+            <div class="preview-qtitle">${escapeHtml(qTitle)}${requiredMark}</div>
+            <input class="preview-answer" name="${qName}_text" placeholder="Enter your answer" ${isRequired ? "required" : ""}/>
+        </div>
+    `;
+            }
+
+            // ===================== INTERNAL PERSONS PANEL =====================
+            const internalPeople = [
+                { email: "Lala@pertamina.com", selected: true },
+                { email: "Lili@pertamina.com", selected: false },
+                { email: "Lulu@pertamina.com", selected: false }
+            ];
+
+            function renderInternalPeople(filter = "") {
+                const q = filter.trim().toLowerCase();
+
+                const listHtml = internalPeople
+                    .filter(x => x.email.toLowerCase().includes(q))
+                    .map((p, idx) => `
+            <label class="person-item">
+                <input type="checkbox" data-index="${idx}" ${p.selected ? "checked" : ""} />
+                <span class="person-email">${p.email}</span>
+            </label>
+        `)
+                    .join("");
+
+                $("#internalPersonsList").html(listHtml || `<div style="padding:10px;color:rgba(0,0,0,0.55)">No results</div>`);
+            }
+
+            function updateInternalCount() {
+                const count = internalPeople.filter(x => x.selected).length;
+                $("#txtInternalCount").text(count + " Persons");
+            }
+
+            // ===================== EXTERNAL PERSONS PANEL =====================
+            const externalPeople = [
+                { email: "Tralala@gmail.com", selected: true },
+                { email: "Trilili@gmail.com", selected: true },
+                { email: "Trululu@gmail.com", selected: true },
+                { email: "Tratata@gmail.com", selected: false }
+            ];
+
+            function renderExternalPeople(filter = "") {
+                const q = filter.trim().toLowerCase();
+
+                const listHtml = externalPeople
+                    .filter(x => x.email.toLowerCase().includes(q))
+                    .map((p, idx) => `
+            <label class="person-item">
+                <input type="checkbox" data-index="${idx}" ${p.selected ? "checked" : ""} />
+                <span class="person-email">${p.email}</span>
+            </label>
+        `)
+                    .join("");
+
+                $("#externalPersonsList").html(
+                    listHtml || `<div style="padding:10px;color:rgba(0,0,0,0.55)">No results</div>`
+                );
+            }
+
+            function updateExternalCount() {
+                const count = externalPeople.filter(x => x.selected).length;
+                $("#txtExternalCount").text(count + " Persons");
+            }
+
+            // init count
+            updateInternalCount();
+            updateExternalCount();
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replaceAll("&", "&amp;")
+                    .replaceAll("<", "&lt;")
+                    .replaceAll(">", "&gt;")
+                    .replaceAll('"', "&quot;")
+                    .replaceAll("'", "&#039;");
+            }
+
+            // SETTINGS
+            function toggleDateTimeInputs(chkId, dateId, timeId) {
+                const isOn = $(chkId).is(":checked");
+                $(dateId).prop("disabled", !isOn);
+                $(timeId).prop("disabled", !isOn);
+            }
+
+            toggleDateTimeInputs("#chkStartDate", "#startDate", "#startTime");
+            toggleDateTimeInputs("#chkEndDate", "#endDate", "#endTime");
+
+            $("#chkStartDate").on("change", function () {
+                toggleDateTimeInputs("#chkStartDate", "#startDate", "#startTime");
+            });
+
+            $("#chkEndDate").on("change", function () {
+                toggleDateTimeInputs("#chkEndDate", "#endDate", "#endTime");
+            });
+
+            // QUESTION ADD
+            function addQuestion(type) {
+                if (!activeSectionId) {
+                    addSection();
+                    return;
+                }
+                addQuestionToSection(activeSectionId, type);
+            }
+
+            function addQuestionToSection(sectionId, type) {
+                const $section = $(`.section-card[data-section-id="${sectionId}"]`);
+                if (!$section.length) return;
+
+                const $container = $section.find(".section-questions");
+                if (!$container.length) return;
+
+                qIndex++;
+                let html = "";
+
+                if (type === "choice") html = renderChoice(qIndex);
+                else if (type === "date") html = renderDate(qIndex);
+                else if (type === "rating") html = renderRating(qIndex);
+                else html = renderText(qIndex);
+
+                $container.append(html);
+                renumberQuestions();
+            }
+
+            // ============================== TYPE PICKER ==============================
+            function togglePicker() {
+                $("#questionTypePicker").toggle();
+            }
+            function hidePicker() {
+                $("#questionTypePicker").hide();
+            }
+
+            // ============================== EVENTS ==============================
+            $(document).ready(function () {
+
+                // init
+                addSection();
+                setViewMode("question");
+
+                // toolbar
+                $("#btnAddQuestion").on("click", function () {
+                    togglePicker();
+                });
+
+                $("#btnAddSection").on("click", function () {
+                    addSection();
+                });
+
+                // Settings toggle
+                $("#btnSettings").on("click", function () {
+
+                    hidePicker();
+                    deactivateTabs();
+                    hideAllAreas();
+                    showToolbar(false);
+
+                    $("#settingsArea").show();
+                });
+
+                // pick question type
+                $(document).on("click", ".qtype-item", function () {
+                    const type = $(this).data("type");
+                    hidePicker();
+                    addQuestion(type);
+                });
+
+                // outside close picker
+                $(document).on("click", function (e) {
+                    const $picker = $("#questionTypePicker");
+                    if ($picker.is(":visible")) {
+                        const insidePicker = $(e.target).closest("#questionTypePicker").length > 0;
+                        const insideButton = $(e.target).closest("#btnAddQuestion").length > 0;
+                        if (!insidePicker && !insideButton) hidePicker();
+                    }
+                });
+
+                // delete question
+                $(document).on("click", ".btnDeleteQ", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $(this).closest(".question-card").remove();
+                    renumberQuestions();
+                });
+
+                // move question
+                $(document).on("click", ".btnMoveUp", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const $card = $(this).closest(".question-card");
+                    moveElement($card, "up", ".question-card");
+                    renumberQuestions();
+                });
+
+                $(document).on("click", ".btnMoveDown", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const $card = $(this).closest(".question-card");
+                    moveElement($card, "down", ".question-card");
+                    renumberQuestions();
+                });
+
+                // add option
+                $(document).on("click", ".btnAddOption", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const $list = $(this).siblings(".choice-list");
+                    const count = $list.find(".choice-row").length + 1;
+                    $list.append(renderChoiceRow("Option " + count));
+                });
+
+                // remove option (min 2)
+                $(document).on("click", ".btnRemoveOption", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const $list = $(this).closest(".choice-list");
+                    if ($list.find(".choice-row").length <= 2) return;
+                    $(this).closest(".choice-row").remove();
+                });
+
+                // move option up/down
+                $(document).on("click", ".btnOptUp", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const $row = $(this).closest(".choice-row");
+                    moveElement($row, "up", ".choice-row");
+                });
+
+                $(document).on("click", ".btnOptDown", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const $row = $(this).closest(".choice-row");
+                    moveElement($row, "down", ".choice-row");
+                });
+
+                // toggle long answer
+                $(document).on("change", ".toggleLongAnswer", function (e) {
+                    e.stopPropagation();
+                    const $card = $(this).closest(".question-card");
+                    const isLong = $(this).is(":checked");
+
+                    const $answer = $card.find(".answer-box");
+                    if (isLong) $answer.addClass("answer-long");
+                    else $answer.removeClass("answer-long");
+
+                    applySwitchState($(this).closest(".switch"));
+                });
+
+                // switch on style
+                $(document).on("change", ".toggleMultiple, .toggleRequired", function (e) {
+                    e.stopPropagation();
+                    applySwitchState($(this).closest(".switch"));
+                });
+
+                // section delete
+                $(document).on("click", ".btnDeleteSection", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const sectionId = $(this).closest(".section-card").data("section-id");
+                    deleteSection(sectionId);
+                });
+
+                // section move
+                $(document).on("click", ".btnSectionUp", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const sectionId = $(this).closest(".section-card").data("section-id");
+                    moveSection(sectionId, "up");
+                });
+
+                $(document).on("click", ".btnSectionDown", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const sectionId = $(this).closest(".section-card").data("section-id");
+                    moveSection(sectionId, "down");
+                });
+
+                // Preview submit
+                $(document).on("submit", "#previewForm", function (e) {
+                    e.preventDefault();
+
+                    if (!this.checkValidity()) {
+                        this.reportValidity(); 
+                        return;
+                    }
+
+                    alert("Submitted");
+
+                    this.reset();
+                });
+
+                // open panel internal
+                $(document).on("click", "#btnInternalPersons", function () {
+                    $("#internalPersonsPanel").fadeIn(120);
+                    $("#txtInternalSearch").val("");
+                    renderInternalPeople("");
+                    $("#txtInternalSearch").focus();
+                });
+
+                // close panel
+                function closeInternalPanel() {
+                    $("#internalPersonsPanel").fadeOut(120);
+                    updateInternalCount();
+                }
+
+                $(document).on("click", "#btnCloseInternalPersons, #btnSaveInternalPersons", function () {
+                    closeInternalPanel();
+                });
+
+                // click outside close
+                $(document).on("click", "#internalPersonsPanel", function (e) {
+                    if ($(e.target).is("#internalPersonsPanel")) closeInternalPanel();
+                });
+
+                // checkbox change in list
+                $(document).on("change", "#internalPersonsList input[type='checkbox']", function () {
+                    const idx = Number($(this).attr("data-index"));
+                    internalPeople[idx].selected = $(this).is(":checked");
+                    updateInternalCount();
+                });
+
+                // search input
+                $(document).on("input", "#txtInternalSearch", function () {
+                    renderInternalPeople($(this).val());
+                });
+
+                // open panel external
+                $(document).on("click", "#btnExternalPersons", function () {
+                    $("#externalPersonsPanel").fadeIn(120);
+                    $("#txtExternalSearch").val("");
+                    renderExternalPeople("");
+                    $("#txtExternalSearch").focus();
+                });
+
+                // close panel
+                function closeExternalPanel() {
+                    $("#externalPersonsPanel").fadeOut(120);
+                    updateExternalCount();
+                }
+
+                $(document).on("click", "#btnCloseExternalPersons, #btnSaveExternalPersons", function () {
+                    closeExternalPanel();
+                });
+
+                // click outside close
+                $(document).on("click", "#externalPersonsPanel", function (e) {
+                    if ($(e.target).is("#externalPersonsPanel")) closeExternalPanel();
+                });
+
+                // checkbox change in list
+                $(document).on("change", "#externalPersonsList input[type='checkbox']", function () {
+                    const idx = Number($(this).attr("data-index"));
+                    externalPeople[idx].selected = $(this).is(":checked");
+                    updateExternalCount();
+                });
+
+                // search input
+                $(document).on("input", "#txtExternalSearch", function () {
+                    renderExternalPeople($(this).val());
+                });
+
+                $(document).on("click", "#btnAddInternalEmail", function () {
+                    openAddEmailPanel("internal");
+                });
+
+                $(document).on("click", "#btnAddExternalEmail", function () {
+                    openAddEmailPanel("external");
+                });
+
+                $(document).on("click", "#btnCloseAddEmail", function () {
+                    closeAddEmailPanel();
+                });
+
+                // click outside close
+                $(document).on("click", "#addEmailPanel", function (e) {
+                    if ($(e.target).is("#addEmailPanel")) closeAddEmailPanel();
+                });
+
+                $(document).on("click", "#btnAddEmailConfirm", function () {
+                    const name = $("#txtNewName").val().trim();
+                    const email = $("#txtNewEmail").val().trim();
+
+                    if (!name) {
+                        alert("Name is required");
+                        $("#txtNewName").focus();
+                        return;
+                    }
+                    if (!email) {
+                        alert("Email is required");
+                        $("#txtNewEmail").focus();
+                        return;
+                    }
+
+                // simple email validation
+                    const emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+                    if (!emailRegex.test(email)) {
+                        alert("Invalid email format");
+                        $("#txtNewEmail").focus();
+                        return;
+                    }
+
+                    if (addEmailTarget === "internal") {
+
+                // cek duplikat internal
+                    const exists = internalPeople.some(x => x.email.toLowerCase() === email.toLowerCase());
+                    if (exists) {
+                        alert("Email already exists in Internal list");
+                        return;
+                    }
+
+                    internalPeople.push({ email: email, selected: true });
+                    renderInternalPeople($("#txtInternalSearch").val());
+                    updateInternalCount();
+                    alert("Added to Internal");
+                    } else {
+
+                // cek duplikat external
+                    const exists = externalPeople.some(x => x.email.toLowerCase() === email.toLowerCase());
+                    if (exists) {
+                        alert("Email already exists in External list");
+                        return;
+                    }
+
+                    externalPeople.push({ email: email, selected: true });
+                    renderExternalPeople($("#txtExternalSearch").val());
+                    updateExternalCount();
+                    alert("Added to External");
+                    }
+
+                    closeAddEmailPanel();
+                });
+
+                // SVG icon (copy & check)
+                const ICON_CHECK = `
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5"></path>
+                </svg>`;
+
+                let copyIconTimer = null;
+
+                // Copy link button
+                $(document).on("click", "#btnCopyShareLink", async function () {
+
+                    const link = $("#txtShareLink").val();
+
+                    if (!link) {
+                        alert("Link is empty");
+                        return;
+                    }
+
+                    try {
+                        await navigator.clipboard.writeText(link);
+
+                        const $btn = $("#btnCopyShareLink");
+
+                        $btn.removeClass("copied");
+
+                        $btn.addClass("copied");
+
+                        setTimeout(() => {
+                            $btn.removeClass("copied");
+                        }, 1000);
+
+                    } catch (err) {
+                        const $temp = $("<textarea>");
+                        $("body").append($temp);
+                        $temp.val(link).select();
+                        document.execCommand("copy");
+                        $temp.remove();
+
+                        const $btn = $("#btnCopyShareLink");
+                        $btn.removeClass("copied");
+                        $btn.addClass("copied");
+                        setTimeout(() => {
+                            $btn.removeClass("copied");
+                        }, 1000);
+                    }
+                });
+
+                // tabs
+                function openQuestionsTab() {
+                    closeSettings();
+                    $("#questionArea").show();
+                    $("#responsesArea").hide();
+                    $("#settingsArea").hide();
+                    $("#builderToolbar").removeClass("toolbar-hidden");
+
+                    $("#tabQuestion").addClass("active");
+                    $("#tabResponses").removeClass("active");
+                }
+
+                function openResponsesTab() {
+                    closeSettings();
+                    $("#questionArea").hide();
+                    $("#responsesArea").show();
+                    $("#settingsArea").hide();
+                    $("#builderToolbar").addClass("toolbar-hidden"); // responses juga hide
+
+                    $("#tabQuestion").removeClass("active");
+                    $("#tabResponses").addClass("active");
+                }
+
+                $("#tabQuestion").on("click", function () {
+                    hidePicker();
+                    hideAllAreas();
+
+                    $("#questionArea").show();
+                    showToolbar(true);
+
+                    $("#tabQuestion").addClass("active");
+                    $("#tabResponses").removeClass("active");
+                });
+
+                $("#tabResponses").on("click", function () {
+                    hidePicker();
+                    hideAllAreas();
+
+                    $("#responsesArea").show();
+                    showToolbar(false);
+
+                    $("#tabQuestion").removeClass("active");
+                    $("#tabResponses").addClass("active");
+                });
+
+                $("#tabQuestion").on("click", function () {
+                    $(".form-builder-card").removeClass("is-preview-mode");
+                    hidePicker();
+                    hideAllAreas();
+                    showToolbar(true);
+
+                    $("#questionArea").show();
+                    $("#tabQuestion").addClass("active");
+                    $("#tabResponses").removeClass("active");
+                });
+
+                $("#tabResponses").on("click", function () {
+                    $(".form-builder-card").removeClass("is-preview-mode");
+                    hidePicker();
+                    hideAllAreas();
+                    showToolbar(false);
+
+                    $("#responsesArea").show();
+                    $("#tabQuestion").removeClass("active");
+                    $("#tabResponses").addClass("active");
+                });
+
+                $("#txtFormTitle").on("focus", function () {
+                    this.select();
+                });
+
+                function showResponseSummary() {
+                    $("#respondentListView").hide();
+                    $("#responseSummaryView").show();
+                }
+
+                function showRespondentList() {
+                    $("#responseSummaryView").hide();
+                    $("#respondentListView").show();
+                }
+
+                function hideAllAreas() {
+                    $("#questionArea").hide();
+                    $("#responsesArea").hide();
+                    $("#settingsArea").hide();   
+                    $("#shareArea").hide();
+                    $("#previewArea").hide();
+                }
+
+                function showToolbar(isShow) {
+                    if (isShow) $(".form-toolbar").show();
+                    else $(".form-toolbar").hide();
+                }
+
+                function deactivateTabs() {
+                    $("#tabQuestion").removeClass("active");
+                    $("#tabResponses").removeClass("active");
+                }
+
+                // ===================== SHARE =====================
+                function syncSharePersonsButtons() {
+                    const isExternal = $("#chkExternal").is(":checked");
+                    const isInternal = $("#chkInternal").is(":checked");
+
+                    $("#btnExternalPersons").toggle(isExternal);
+                    $("#btnInternalPersons").toggle(isInternal);
+                }
+
+                syncSharePersonsButtons();
+
+                $(document).on("change", "#chkExternal, #chkInternal", function () {
+                    syncSharePersonsButtons();
+                });
+
+                $("#btnShare").on("click", function () {
+
+                    hidePicker();
+                    deactivateTabs();
+                    hideAllAreas();
+                    showToolbar(false);
+
+                    $("#shareArea").show();
+
+                    // optional: auto fill link
+                    $("#txtShareLink").val(window.location.href.replace("CreateForm", "PreviewForm"));
+                });
+
+                // klik card "Responses" -> buka list responden
+                $("#btnOpenRespondentList").on("click", function () {
+                    showRespondentList();
+                });
+
+                // tombol back -> balik ke summary
+                $("#btnBackToSummary").on("click", function () {
+                    showResponseSummary();
+                });
+
+                // search toggle
+                $("#btnSearchRespondent").on("click", function () {
+                    $("#respondentSearchWrap").toggle();
+                    $("#txtSearchRespondent").focus();
+                });
+
+                // filter search (name/email)
+                $("#txtSearchRespondent").on("keyup", function () {
+                    const keyword = $(this).val().toLowerCase();
+
+                    $("#respondentTable tr").each(function () {
+                        const rowText = $(this).text().toLowerCase();
+                        $(this).toggle(rowText.indexOf(keyword) > -1);
+                    });
+                });
+
+                $("#btnPreview").on("click", function () {
+                    hidePicker();
+                    hideAllAreas();
+
+                    // masuk preview mode
+                    $(".form-builder-card").addClass("is-preview-mode");
+
+                    buildPreview();
+                    $("#previewArea").show();
+                });
+
+                $("#btnBackFromPreview").on("click", function () {
+                    // keluar preview mode
+                    $(".form-builder-card").removeClass("is-preview-mode");
+
+                    hideAllAreas();
+                    $("#questionArea").show();
+                    showToolbar(true);
+                });
+            });
+
+        })();
+    </script>
+}

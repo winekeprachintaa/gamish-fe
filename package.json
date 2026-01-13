@@ -1,0 +1,15 @@
+{
+  "name": "gamish",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@progress/kendo-ui": "^2025.4.1217"
+  }
+}

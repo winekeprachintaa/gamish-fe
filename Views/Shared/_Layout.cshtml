@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Form Admin</title>
+    @RenderSection("Styles", required: false)
+
+    <!-- Kendo UI Core -->
+    <link rel="stylesheet" href="~/lib/kendo/kendo.default-v2.min.css" asp-append-version="true" />
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        @RenderBody()
+    </div>
+
+    <!-- jQuery -->
+    <script src="~/lib/jquery/jquery.min.js" asp-append-version="true"></script>
+
+    <!-- Kendo UI Core JS -->
+    <script src="~/lib/kendo/kendo.core.min.js" asp-append-version="true"></script>
+    <script src="~/lib/kendo/kendo.ui.core.min.js" asp-append-version="true"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,146 @@
+@model List<FormAdminDashboard.Models.ResponseItem>
+    @{
+    ViewData["Title"] = "Responses";
+    }
+
+    <div class="page">
+        <div class="card forms-page-card">
+
+            <!-- Title -->
+            <div class="forms-header">
+                <h2 class="forms-title">Responses</h2>
+
+                <div class="search-wrap">
+                    <button class="search-btn" id="btnSearch" title="Search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="grid-shell">
+                <table id="responsesTable" class="display compact" style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th>Forms</th>
+                            <th style="width:180px;">Name</th>
+                            <th style="width:260px;">Email</th>
+                            <th style="width:170px;">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@r.FormTitle</td>
+                            <td>@r.Name</td>
+                            <td>@r.Email</td>
+                            <td>@r.Date.ToString("dd/MM/yy HH:mm:ss")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Back Button -->
+            <button class="back-btn" id="btnBack" title="Back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+(function () {
+    let dt = null;
+
+    function initTable() {
+        dt = $("#responsesTable").DataTable({
+            pageLength: 5,
+            lengthChange: false,
+            searching: true,
+            ordering: true,
+            info: true,
+            paging: true
+        });
+    }
+
+    function doSearch(keyword) {
+        if (!dt) return;
+        dt.search(keyword).draw();
+    }
+
+    function openSearchDialog() {
+        if (!$.fn.kendoWindow) {
+            const keyword = prompt("Search responses:");
+            if (keyword !== null) doSearch(keyword);
+            return;
+        }
+
+        const html = `
+            <div style="padding: 14px;">
+                <div style="font-weight:700; margin-bottom:10px;">Search Responses</div>
+                <input id="txtKeyword" class="k-textbox" style="width:100%;" placeholder="Type keyword..." />
+                <div style="display:flex; gap:10px; margin-top:12px; justify-content:flex-end;">
+                    <button class="k-button" id="btnCancelSearch">Cancel</button>
+                    <button class="k-button k-primary" id="btnDoSearch">Search</button>
+                </div>
+            </div>
+        `;
+
+        const existing = $("#searchWindow").data("kendoWindow");
+        if (existing) {
+            existing.destroy();
+            $("#searchWindow").remove();
+        }
+
+        $("body").append(`<div id="searchWindow"></div>`);
+
+        const wnd = $("#searchWindow").kendoWindow({
+            title: "",
+            modal: true,
+            resizable: false,
+            width: 360,
+            visible: false
+        }).data("kendoWindow");
+
+        wnd.content(html);
+        wnd.center().open();
+
+        $(document).off("click", "#btnCancelSearch").on("click", "#btnCancelSearch", function () {
+            wnd.close();
+        });
+
+        $(document).off("click", "#btnDoSearch").on("click", "#btnDoSearch", function () {
+            const keyword = $("#txtKeyword").val() || "";
+            doSearch(keyword);
+            wnd.close();
+        });
+
+        $(document).off("keydown", "#txtKeyword").on("keydown", "#txtKeyword", function (e) {
+            if (e.key === "Enter") $("#btnDoSearch").click();
+        });
+
+        setTimeout(() => $("#txtKeyword").focus(), 150);
+    }
+
+    $(document).ready(function () {
+        initTable();
+
+        $(document).on("click", "#btnSearch", function () {
+            openSearchDialog();
+        });
+
+        $(document).on("click", "#btnBack", function () {
+            window.location.href = "/Admin/Dashboard";
+        });
+    });
+})();
+        </script>
+    }

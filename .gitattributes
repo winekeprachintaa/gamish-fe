@@ -1,0 +1,3 @@
+# Untuk file CSS dan JS
+*.css text eol=lf
+*.js text eol=lf
